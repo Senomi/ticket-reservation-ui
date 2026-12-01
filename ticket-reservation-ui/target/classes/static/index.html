@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TicketHub</title>
+  <link rel="stylesheet" href="/assets/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">TicketHub</div>
+    <div id="userBadge" class="user-badge hidden">
+      <span id="userMeta"></span>
+      <button id="logoutBtn" class="btn btn-ghost btn-sm" onclick="logout()">Logout</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="alertBox" class="alert hidden"></div>
+
+    <!-- Auth Panel -->
+    <section id="authSection" class="card auth-card">
+      <div class="tabs">
+        <button id="tabLogin" class="tab active" onclick="switchAuthTab('login')">Login</button>
+        <button id="tabRegister" class="tab" onclick="switchAuthTab('register')">Register</button>
+      </div>
+
+      <div id="loginForm">
+        <div class="demo-row">
+          <button type="button" class="btn btn-sm btn-outline" onclick="fillDemo('admin','admin123')">Demo Admin</button>
+          <button type="button" class="btn btn-sm btn-outline" onclick="fillDemo('organizer','org123')">Demo Organizer</button>
+        </div>
+        <label>Username</label>
+        <input id="loginUsername" type="text" placeholder="e.g. XX/2022/XXX" />
+        <label>Password</label>
+        <input id="loginPassword" type="password" placeholder="Password" />
+        <button class="btn btn-primary full" onclick="login()">Sign In</button>
+      </div>
+
+      <div id="registerForm" class="hidden">
+        <label>Username (Student ID)</label>
+        <input id="regUsername" type="text" placeholder="XX/2022/XXX" />
+        <label>Full Name</label>
+        <input id="regFullName" type="text" placeholder="Your Full Name" />
+        <label>Password</label>
+        <input id="regPassword" type="password" placeholder="Password" />
+        <button class="btn btn-primary full" onclick="registerCustomer()">Create Customer Account</button>
+      </div>
+    </section>
+
+    <!-- Main App Panel -->
+    <section id="appSection" class="hidden">
+      <nav class="main-tabs">
+        <button id="navEvents" class="tab active" onclick="switchView('events')">Events</button>
+        <button id="navReservations" class="tab" onclick="switchView('reservations')">Reservations</button>
+        <button id="navAdmin" class="tab hidden" onclick="switchView('admin')">Admin</button>
+        <button id="navJwt" class="tab" onclick="switchView('jwt')">JWT</button>
+      </nav>
+
+      <!-- Events View -->
+      <div id="viewEvents">
+        <div class="toolbar">
+          <input id="searchKeyword" type="text" placeholder="Search events..." />
+          <button class="btn btn-outline" onclick="loadEvents()">Search</button>
+          <button id="newEventBtn" class="btn btn-primary hidden" onclick="openEventModal()">+ New event</button>
+        </div>
+        <div id="eventsGrid" class="grid"></div>
+      </div>
+
+      <!-- Reservations View -->
+      <div id="viewReservations" class="hidden">
+        <div id="reservationsList" class="stack"></div>
+      </div>
+
+      <!-- Admin View -->
+      <div id="viewAdmin" class="hidden">
+        <div id="statsCards" class="stats-grid"></div>
+        <h3>Users</h3>
+        <div id="usersList" class="stack"></div>
+      </div>
+
+      <!-- JWT Inspector View -->
+      <div id="viewJwt" class="hidden">
+        <div class="card">
+          <h3>JWT Inspector & Tamper Lab</h3>
+          <p class="muted">Inspect your decoded JWT claims or tamper with the payload to verify signature enforcement.</p>
+          <textarea id="jwtInput" rows="4"></textarea>
+          <div class="row-gap">
+            <button class="btn btn-outline btn-sm" onclick="decodeJwtBox()">Decode Token</button>
+            <button class="btn btn-danger btn-sm" onclick="tamperJwtBox()">Tamper Payload</button>
+            <button class="btn btn-primary btn-sm" onclick="testJwtWithApi()">Test /api/events</button>
+          </div>
+          <pre id="jwtDecoded" class="code-box"></pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Event Modal -->
+  <div id="eventModal" class="modal hidden">
+    <div class="modal-content">
+      <h3 id="eventModalTitle">New Event</h3>
+      <input id="eventId" type="hidden" />
+      <label>Title</label>
+      <input id="eventTitle" type="text" />
+      <label>Venue</label>
+      <input id="eventVenue" type="text" />
+      <label>Description</label>
+      <input id="eventDesc" type="text" />
+      <label>Date & Time</label>
+      <input id="eventDate" type="datetime-local" value="2026-12-20T18:00" />
+      <label>Total Seats</label>
+      <input id="eventSeats" type="number" min="1" value="20" />
+      <label>Price (Rs.)</label>
+      <input id="eventPrice" type="number" step="0.01" value="1500" />
+      <div class="row-gap right">
+        <button class="btn btn-ghost" style="background:#e2e8f0;color:#18181b" onclick="closeEventModal()">Cancel</button>
+        <button class="btn btn-primary" onclick="saveEvent()">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/assets/app.js"></script>
+</body>
+</html>
